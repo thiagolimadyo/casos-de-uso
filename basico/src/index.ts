@@ -1,3 +1,3 @@
-const somar = (a: number, b: number) => a + b;
+import MenuPrincipal from "./external/ui/menu/MenuPrincipal"
 
-console.log(somar(100, 200));
+MenuPrincipal.renderizar()

@@ -2,5 +2,12 @@
   "code-runner.executorMap": {
     "javascript": "node",
     "typescript": "node"
+  },
+  "material-icon-theme.folders.associations": {
+    "core": "rules",
+    "external": "tools",
+    "ui": "animation",
+    "usuario": "admin",
+    "service": "ci"
   }
 }
