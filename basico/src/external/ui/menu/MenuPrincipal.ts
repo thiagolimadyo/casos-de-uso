@@ -30,15 +30,11 @@ export default class MenuPrincipal {
 
       switch (resposta.value) {
         case "registrar-usuario":
-          const usuario = await RegistrarUsuario()
-          const { nome, email } = usuario
-
-          console.log(`\n\tNome: ${nome}, \n\tE-mail: ${email}\n`)
-
-          await Terminal.pausa()
+          await RegistrarUsuario()
           break
         case "opcao-2":
           console.log(chalk.bold.red(`Você escolheu ${resposta.value}`))
+          await Terminal.pausa()
           break
         case "exit":
           process.exit(0)

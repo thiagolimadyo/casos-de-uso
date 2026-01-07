@@ -34,4 +34,22 @@ export default class Terminal {
       message: mensagem,
     })
   }
+
+  static sucesso(texto: string): void {
+    console.log(
+      boxen(chalk.green(texto), {
+        borderColor: "green",
+        borderStyle: "classic",
+      })
+    )
+  }
+
+  static erro(texto: string): void {
+    console.log(
+      boxen(chalk.red(texto), {
+        borderColor: "red",
+        borderStyle: "classic",
+      })
+    )
+  }
 }
