@@ -1,6 +1,7 @@
 import Email from "@/core/shared/Email"
 import Entidade, { EntidadeProps } from "@/core/shared/Entidade"
 import NomePessoa from "@/core/shared/NomePessoa"
+import SenhaHash from "@/core/shared/SenhaHash"
 
 export interface UsuarioProps extends EntidadeProps {
   nome?: string
@@ -11,11 +12,12 @@ export interface UsuarioProps extends EntidadeProps {
 export default class Usuario extends Entidade<UsuarioProps> {
   readonly nome: NomePessoa
   readonly email: Email
-  // readonly senha?: SenhaHash
+  readonly senha?: SenhaHash | null
 
   constructor(props: UsuarioProps) {
     super(props)
     this.nome = new NomePessoa(props.nome?.trim() ?? "")
     this.email = new Email(props.email?.trim() ?? "", "E-mail pessoal")
+    this.senha = props.senha ? new SenhaHash(props.senha) : null
   }
 }

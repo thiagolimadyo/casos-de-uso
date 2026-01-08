@@ -1,6 +1,7 @@
 import { PromptObject } from "prompts"
 import Terminal from "../util/Terminal"
-import Usuario from "@/core/usuario/model/Usuario"
+import RegistrarUsuario from "@/core/usuario/service/RegistrarUsuario"
+import CriptografiaPadrao from "@/external/auth/CriptografiaPadrao"
 
 const opcoesMenuRegistrarUsuario: PromptObject[] = [
   {
@@ -16,14 +17,15 @@ const opcoesMenuRegistrarUsuario: PromptObject[] = [
     initial: "xuxa.dasilva@microsoft.com",
   },
   {
-    type: "password",
+    // type: "password",
+    type: "text",
     name: "senha",
     message: "Informe a senha do usuário?",
-    initial: "123456",
+    initial: "!Senha123",
   },
 ]
 
-export default async function RegistrarUsuario() {
+export default async function registrarUsuario() {
   const response = await Terminal.menu<{
     nome: string
     email: string
@@ -33,10 +35,12 @@ export default async function RegistrarUsuario() {
   const { nome, email, senha } = response
 
   try {
-    const usuario = new Usuario({ nome, email, senha })
-    Terminal.sucesso(
-      `USUÁRIO: \n${usuario.nome.primeiroNome} - ${usuario.email.valor} \nregistrado com sucesso!`
-    )
+    const provedorCripto = new CriptografiaPadrao()
+    const casoDeUso = new RegistrarUsuario(provedorCripto)
+
+    await casoDeUso.executar({ nome, email, senha })
+
+    Terminal.sucesso(`Usuário registrado com sucesso!`)
   } catch (error: any) {
     const msg = error instanceof Error ? error.message : "Erro inesperado"
 
