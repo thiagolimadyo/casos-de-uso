@@ -2,8 +2,9 @@ import { PromptObject } from "prompts"
 import Terminal from "../util/Terminal"
 import RegistrarUsuario from "@/core/usuario/service/RegistrarUsuario"
 import CriptografiaPadrao from "@/external/auth/CriptografiaPadrao"
+import RepositorioUsuarioMem from "@/external/db/RepositorioUsuarioMem"
 
-const opcoesMenuRegistrarUsuario: PromptObject[] = [
+const opMenu: PromptObject[] = [
   {
     type: "text",
     name: "nome",
@@ -25,18 +26,21 @@ const opcoesMenuRegistrarUsuario: PromptObject[] = [
   },
 ]
 
-export default async function registrarUsuario() {
-  const response = await Terminal.menu<{
-    nome: string
-    email: string
-    senha: string
-  }>("Registrar Usuário", opcoesMenuRegistrarUsuario)
+type Entrada = {
+  nome: string
+  email: string
+  senha: string
+}
 
+export default async function registrarUsuario() {
+  const response = await Terminal.menu<Entrada>("Registrar Usuário", opMenu)
   const { nome, email, senha } = response
 
   try {
     const provedorCripto = new CriptografiaPadrao()
-    const casoDeUso = new RegistrarUsuario(provedorCripto)
+    const repositorioUsuario = RepositorioUsuarioMem.instance
+    console.log("Instancia Repositorio de Usuarios", repositorioUsuario)
+    const casoDeUso = new RegistrarUsuario(provedorCripto, repositorioUsuario)
 
     await casoDeUso.executar({ nome, email, senha })
 

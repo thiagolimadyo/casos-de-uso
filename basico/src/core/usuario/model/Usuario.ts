@@ -20,4 +20,8 @@ export default class Usuario extends Entidade<UsuarioProps> {
     this.email = new Email(props.email?.trim() ?? "", "E-mail pessoal")
     this.senha = props.senha ? new SenhaHash(props.senha) : null
   }
+
+  get semSenha(): Usuario {
+    return this.clone({ senha: undefined })
+  }
 }

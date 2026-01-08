@@ -1,8 +1,10 @@
 import chalk from "chalk"
 import Terminal from "../util/Terminal"
 import { PromptObject } from "prompts"
-import RegistrarUsuario from "../usuario/RegistrarUsuario"
+
 import boxen from "boxen"
+import loginUsuario from "../usuario/loginUsuario"
+import registrarUsuario from "../usuario/registrarUsuario"
 
 const opcoesMenuPrincipal: PromptObject[] = [
   {
@@ -14,7 +16,7 @@ const opcoesMenuPrincipal: PromptObject[] = [
         title: "Registrar Usuário",
         value: "registrar-usuario",
       },
-      { title: "Opcão 2", value: "opcao-2" },
+      { title: "Login Usuário", value: "login-usuario" },
       { title: "Sair", value: "exit" },
     ],
   },
@@ -23,18 +25,14 @@ const opcoesMenuPrincipal: PromptObject[] = [
 export default class MenuPrincipal {
   static async renderizar() {
     while (true) {
-      const resposta = await Terminal.menu<{ value: string }>(
-        "Menu Principal",
-        opcoesMenuPrincipal
-      )
+      const resposta = await Terminal.menu<{ value: string }>("Menu Principal", opcoesMenuPrincipal)
 
       switch (resposta.value) {
         case "registrar-usuario":
-          await RegistrarUsuario()
+          await registrarUsuario()
           break
-        case "opcao-2":
-          console.log(chalk.bold.red(`Você escolheu ${resposta.value}`))
-          await Terminal.pausa()
+        case "login-usuario":
+          await loginUsuario()
           break
         case "exit":
           process.exit(0)

@@ -2,6 +2,7 @@ import CasoDeUso from "@/core/shared/CasoDeUso"
 import SenhaForte from "@/core/shared/SenhaForte"
 import Usuario from "../model/Usuario"
 import ProvedorCriptografia from "../provider/ProvedorCriptografia"
+import RepositorioUsuario from "../provider/RepositorioUsuario"
 
 type Entrada = {
   nome: string
@@ -10,7 +11,10 @@ type Entrada = {
 }
 
 export default class RegistrarUsuario implements CasoDeUso<Entrada, void> {
-  constructor(private provedorCriptogradia: ProvedorCriptografia) {}
+  constructor(
+    private provedorCriptogradia: ProvedorCriptografia,
+    private repo: RepositorioUsuario
+  ) {}
 
   async executar(entrada: Entrada): Promise<void> {
     const senha = new SenhaForte(entrada.senha)
@@ -21,6 +25,10 @@ export default class RegistrarUsuario implements CasoDeUso<Entrada, void> {
       senha: this.provedorCriptogradia.criptografar(entrada.senha),
     })
 
-    console.log(usuario)
+    await this.repo.salvar(usuario)
+
+    const usuarios = await this.repo.buscarTodos()
+
+    console.log(usuarios)
   }
 }

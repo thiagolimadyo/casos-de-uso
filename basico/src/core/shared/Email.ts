@@ -1,7 +1,6 @@
 export default class Email {
   readonly valor: string
-  static readonly EMAIL_REGEX =
-    /^[a-zA-Z0-9._%+-]+@([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/
+  static readonly EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/
 
   constructor(valor: string, atributo: string = "E-mail") {
     if (!valor) {
