@@ -10,7 +10,7 @@ export default class RepositorioUsuarioMem implements RepositorioUsuario {
     return this.usuarios.find((usuario) => usuario.email.valor === email) ?? null
   }
 
-  async buscarTodos(): Promise<Usuario[]> {
+  async obterTodos(): Promise<Usuario[]> {
     return this.usuarios
   }
 

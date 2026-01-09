@@ -1,4 +1,4 @@
-import Email from "@/core/shared/Email"
+import Email from "@/core/shared/Email.js"
 import Entidade, { EntidadeProps } from "@/core/shared/Entidade"
 import NomePessoa from "@/core/shared/NomePessoa"
 import SenhaHash from "@/core/shared/SenhaHash"

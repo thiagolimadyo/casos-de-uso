@@ -26,9 +26,5 @@ export default class RegistrarUsuario implements CasoDeUso<Entrada, void> {
     })
 
     await this.repo.salvar(usuario)
-
-    const usuarios = await this.repo.buscarTodos()
-
-    console.log(usuarios)
   }
 }

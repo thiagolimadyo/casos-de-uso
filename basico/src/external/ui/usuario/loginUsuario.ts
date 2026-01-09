@@ -4,6 +4,7 @@ import Usuario, { UsuarioProps } from "@/core/usuario/model/Usuario"
 import CriptografiaPadrao from "@/external/auth/CriptografiaPadrao"
 import RepositorioUsuarioMem from "@/external/db/RepositorioUsuarioMem"
 import LoginUsuario from "@/core/usuario/service/LoginUsuario"
+import Sessao from "../util/Sessao"
 
 const opMenu: PromptObject[] = [
   {
@@ -36,6 +37,7 @@ export default async function loginUsuario() {
     const casoDeUso = new LoginUsuario(provedorCripto, repositorioUsuario)
     const usuario = await casoDeUso.executar({ email, senha })
 
+    Sessao.iniciar(usuario)
     Terminal.sucesso(`Usuário ${usuario.nome.completo} logado com sucesso!`)
   } catch (error: any) {
     const msg = error instanceof Error ? error.message : "Erro inesperado"

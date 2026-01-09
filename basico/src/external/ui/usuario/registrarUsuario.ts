@@ -39,7 +39,6 @@ export default async function registrarUsuario() {
   try {
     const provedorCripto = new CriptografiaPadrao()
     const repositorioUsuario = RepositorioUsuarioMem.instance
-    console.log("Instancia Repositorio de Usuarios", repositorioUsuario)
     const casoDeUso = new RegistrarUsuario(provedorCripto, repositorioUsuario)
 
     await casoDeUso.executar({ nome, email, senha })

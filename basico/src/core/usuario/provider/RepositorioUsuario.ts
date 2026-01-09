@@ -2,6 +2,6 @@ import Usuario from "../model/Usuario"
 
 export default interface RepositorioUsuario {
   buscarPorEmail(email: string): Promise<Usuario | null>
-  buscarTodos(): Promise<Usuario[]>
+  obterTodos(): Promise<Usuario[]>
   salvar(usuario: Usuario): Promise<void>
 }

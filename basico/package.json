@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "npx tsx src/index.ts",
+    "dev": "tsx src/index.ts",
+    "build": "tsup",
+    "start": "node dist/index.js",
     "test": "vitest --coverage"
   },
   "keywords": [],
@@ -12,6 +14,7 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@visulima/tabular": "^3.1.3",
     "bcrypt": "^6.0.0",
     "boxen": "^8.0.1",
     "chalk": "^5.6.2",
@@ -26,6 +29,7 @@
     "@types/prompts": "^2.4.9",
     "@types/uuid": "^10.0.0",
     "@vitest/coverage-v8": "^4.0.16",
+    "tsup": "^8.5.1",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "vitest": "^4.0.16"
