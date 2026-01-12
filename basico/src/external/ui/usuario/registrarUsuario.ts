@@ -3,6 +3,7 @@ import Terminal from "../util/Terminal"
 import RegistrarUsuario from "@/core/usuario/service/RegistrarUsuario"
 import CriptografiaPadrao from "@/external/auth/CriptografiaPadrao"
 import RepositorioUsuarioMem from "@/external/db/RepositorioUsuarioMem"
+import RegistrarUsuarioController from "@/adapter/controller/RegistrarUsuarioController"
 
 const opMenu: PromptObject[] = [
   {
@@ -38,10 +39,10 @@ export default async function registrarUsuario() {
 
   try {
     const provedorCripto = new CriptografiaPadrao()
-    const repositorioUsuario = RepositorioUsuarioMem.instance
-    const casoDeUso = new RegistrarUsuario(provedorCripto, repositorioUsuario)
+    const repo = RepositorioUsuarioMem.instance
+    const ctrl = new RegistrarUsuarioController(repo, provedorCripto)
 
-    await casoDeUso.executar({ nome, email, senha })
+    await ctrl.executar({ nome, email, senha })
 
     Terminal.sucesso(`Usuário registrado com sucesso!`)
   } catch (error: any) {

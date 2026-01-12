@@ -9,7 +9,7 @@ export default class Preco {
     }
   }
 
-  formatado(padrao = "pt-BR", moeda = "BRL"): string {
+  formatado(padrao: string = "pt-BR", moeda: string = "BRL"): string {
     return Intl.NumberFormat(padrao, {
       style: "currency",
       currency: moeda,

@@ -5,11 +5,15 @@ import registrarUsuario from "../usuario/registrarUsuario"
 import Sessao from "../util/Sessao"
 import chalk from "chalk"
 import listarUsuarios from "../usuario/listarUsuarios"
+import cadastrarProduto from "../produto/cadastrarProduto"
+import listarProdutos from "../produto/listarProdutos"
 
 function selecaoMenu() {
   const choices = Sessao.usuario
     ? [
         { title: "Listar Usuários", value: "listar-usuarios" },
+        { title: "Cadastrar Produto", value: "cadastrar-produto" },
+        { title: "Listar Produtos", value: "listar-produtos" },
         { title: chalk.red("Logout"), value: "logout" },
         { title: "Sair", value: "exit" },
       ]
@@ -48,6 +52,12 @@ export default class MenuPrincipal {
           break
         case "listar-usuarios":
           await listarUsuarios()
+          break
+        case "cadastrar-produto":
+          await cadastrarProduto()
+          break
+        case "listar-produtos":
+          await listarProdutos()
           break
         case "logout":
           Sessao.finalizar()

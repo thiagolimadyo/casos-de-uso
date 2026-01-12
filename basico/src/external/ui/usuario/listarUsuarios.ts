@@ -1,23 +1,17 @@
 import RepositorioUsuarioMem from "@/external/db/RepositorioUsuarioMem"
 import Terminal from "../util/Terminal"
-import ObterUsuarios from "@/core/usuario/service/ObterUsuarios"
+import ObterUsuariosController from "@/adapter/controller/ObterUsuariosController"
 
 export default async function listarUsuarios() {
-  await Terminal.menu<void>("Listar Usuários", [])
+  Terminal.titulo("Listar Produtos")
 
   try {
-    const repositorioUsuario = RepositorioUsuarioMem.instance
-    const casoDeUso = new ObterUsuarios(repositorioUsuario)
+    const repo = RepositorioUsuarioMem.instance
+    const ctrl = new ObterUsuariosController(repo)
 
-    const usuarios = await casoDeUso.executar()
+    const usuarios = await ctrl.executar()
 
-    await Terminal.tabela(
-      usuarios.map((usuario) => ({
-        id: usuario.id.valor,
-        nome: usuario.nome.completo,
-        email: usuario.email.valor,
-      }))
-    )
+    await Terminal.tabela(usuarios)
   } catch (error: any) {
     const msg = error instanceof Error ? error.message : "Erro Inesperado"
   } finally {
